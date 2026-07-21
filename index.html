@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tree English - Grade 4 Test</title>
+<style>
+  :root{
+    --orange:#ff8a5c; --orange-dark:#e8672e; --blue:#3b82c4; --green:#3aa655; --red:#e0453c;
+    --bg:#fef8f2; --card:#ffffff; --border:#f0d8c8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif; background:var(--bg); margin:0; color:#333;
+    padding-bottom:60px;
+  }
+  header{
+    background:linear-gradient(135deg,#ff9a62,#ff6f3c); color:#fff; padding:24px 16px; text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+  header h1{margin:0; font-size:1.6em;}
+  header p{margin:6px 0 0; opacity:.9;}
+  .container{max-width:900px; margin:0 auto; padding:16px;}
+  .card{
+    background:var(--card); border:2px solid var(--border); border-radius:14px; padding:20px;
+    margin-bottom:24px; box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .part-title{
+    display:inline-block; background:var(--orange); color:#fff; padding:6px 16px; border-radius:8px;
+    font-weight:bold; margin-bottom:10px;
+  }
+  .instruction{
+    background:#f3f3f3; border:1px solid #ddd; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-weight:600;
+  }
+  audio{width:100%; margin-bottom:10px;}
+  .test-img-wrap{position:relative; display:inline-block; max-width:100%; margin-bottom:14px;}
+  .test-img-wrap img{max-width:100%; display:block; border-radius:8px; border:1px solid #eee;}
+  .qrow{margin:10px 0; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .qrow label{min-width:26px; font-weight:bold; color:var(--orange-dark);}
+  .qrow input[type=text]{
+    flex:1; min-width:150px; padding:8px 10px; border:1px solid #ccc; border-radius:6px; font-size:1em;
+  }
+  select{padding:8px 10px; border-radius:6px; border:1px solid #ccc; font-size:1em;}
+  .mc-question{margin:14px 0;}
+  .mc-question p{font-weight:600; margin:6px 0;}
+  .mc-options label{display:inline-flex; align-items:center; gap:6px; margin-right:18px; font-weight:normal;}
+  .reading-text{line-height:1.7; margin-bottom:10px;}
+  .fill-blank{
+    display:inline-block; width:150px; border:none; border-bottom:2px solid var(--orange); text-align:center;
+    font-weight:600; padding:2px 4px; margin:0 2px; font-size:1em; background:transparent;
+  }
+  .result{margin-top:6px; font-weight:bold;}
+  .result.correct{color:var(--green);}
+  .result.wrong{color:var(--red);}
+  .wordbank{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .wordbank span{border:1px dashed var(--orange); border-radius:20px; padding:5px 14px; font-weight:600; color:var(--orange-dark);}
+  .submit-bar{text-align:center; margin:30px 0;}
+  .btn{
+    background:var(--orange); color:#fff; border:none; padding:14px 40px; font-size:1.1em; font-weight:bold;
+    border-radius:30px; cursor:pointer; box-shadow:0 4px 10px rgba(232,103,46,.4);
+  }
+  .btn:hover{background:var(--orange-dark);}
+  #scoreBox{
+    display:none; text-align:center; font-size:1.3em; font-weight:bold; padding:20px; border-radius:12px;
+    margin:20px 0; background:#fff7ec; border:2px solid var(--orange);
+  }
+  .section-title{
+    text-align:center; font-size:1.4em; color:var(--orange-dark); margin:30px 0 10px; font-weight:800;
+    border-bottom:3px solid var(--orange); padding-bottom:8px;
+  }
+  table.wordtable{width:100%;text-align:left;margin-bottom:14px;border-collapse:collapse;}
+  table.wordtable th, table.wordtable td{padding:6px 10px; border-bottom:1px solid #eee;}
+  table.wordtable tr:first-child{background:#f7f0ea;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌳 TREE ENGLISH</h1>
+  <p>Grade 4 Test - Listening &amp; Reading</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <div class="qrow"><label style="min-width:140px;">Họ tên học sinh:</label> <input type="text" id="studentName" required></div>
+    <div class="qrow"><label style="min-width:140px;">Ngày làm bài:</label> <input type="date" id="testDate"></div>
+    <div class="qrow"><label style="min-width:140px;">SĐT phụ huynh:</label> <input type="tel" id="parentPhone" placeholder="09xxxxxxxx" required></div>
+    <p style="margin:8px 0 0;color:#777;font-size:.9em;">Nghe file ghi âm và làm lần lượt các phần Listening bên dưới, sau đó làm tiếp phần Reading. Bấm <b>Nộp bài</b> ở cuối trang để xem điểm.</p>
+  </div>
+
+  <div class="section-title">🎧 LISTENING</div>
+
+  <div class="card">
+    <audio controls src="audio/recording.mp3"></audio>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="card">
+    <div class="part-title">Part 1 (5 questions)</div>
+    <div class="instruction">FOR EACH QUESTION, CHOOSE THE CORRECT ANSWER (A, B OR C). XEM HÌNH TRONG ĐỀ ĐỂ THẤY CÁC LỰA CHỌN.</div>
+    <div class="test-img-wrap"><img src="images/listen_part1.png" alt="Part 1"></div>
+    <div id="l1-questions"></div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="card">
+    <div class="part-title">Part 2 (5 questions)</div>
+    <div class="instruction">WRITE ONE WORD, A NUMBER, A DATE OR A TIME.</div>
+    <div class="test-img-wrap"><img src="images/listen_part2.png" alt="Part 2"></div>
+    <div class="qrow"><label>6.</label> Start Date: September <input type="text" id="l2-1"></div>
+    <div class="qrow"><label>7.</label> Meets in Room: <input type="text" id="l2-2"></div>
+    <div class="qrow"><label>8.</label> Meeting Days: <input type="text" id="l2-3"> and Friday</div>
+    <div class="qrow"><label>9.</label> Cost for club: $ <input type="text" id="l2-4"></div>
+    <div class="qrow"><label>10.</label> Guest speakers from science institutions and local <input type="text" id="l2-5"></div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="card">
+    <div class="part-title">Part 3 (5 questions)</div>
+    <div class="instruction">FOR EACH QUESTION, CHOOSE THE CORRECT ANSWER.</div>
+    <div class="test-img-wrap"><img src="images/listen_part3.png" alt="Part 3"></div>
+    <div class="mc-question"><p>11. What are Mike's plans for next year?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l3-1" value="A"> A. Travel</label>
+        <label><input type="radio" name="l3-1" value="B"> B. Work full-time</label>
+        <label><input type="radio" name="l3-1" value="C"> C. Go to university</label>
+      </div></div>
+    <div class="mc-question"><p>12. Sarah wants to become a...</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l3-2" value="A"> A. doctor</label>
+        <label><input type="radio" name="l3-2" value="B"> B. lawyer</label>
+        <label><input type="radio" name="l3-2" value="C"> C. cafe owner</label>
+      </div></div>
+    <div class="mc-question"><p>13. Mike wants to go to...</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l3-3" value="A"> A. Canada and the USA</label>
+        <label><input type="radio" name="l3-3" value="B"> B. Spain and Italy</label>
+        <label><input type="radio" name="l3-3" value="C"> C. Australia and New Zealand</label>
+      </div></div>
+    <div class="mc-question"><p>14. Which job will Mike do during his travels?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l3-4" value="A"> A. Teach at a school</label>
+        <label><input type="radio" name="l3-4" value="B"> B. Build houses</label>
+        <label><input type="radio" name="l3-4" value="C"> C. Work at a hotel</label>
+      </div></div>
+    <div class="mc-question"><p>15. Which university would Sarah like to attend?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l3-5" value="A"> A. University of Oxford</label>
+        <label><input type="radio" name="l3-5" value="B"> B. University of London</label>
+        <label><input type="radio" name="l3-5" value="C"> C. University of Cambridge</label>
+      </div></div>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="card">
+    <div class="part-title">Part 4 (5 questions)</div>
+    <div class="instruction">FOR EACH QUESTION, CHOOSE THE CORRECT ANSWER.</div>
+    <div class="test-img-wrap"><img src="images/listen_part4.png" alt="Part 4"></div>
+    <div class="mc-question"><p>16. Where does the boy work?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l4-1" value="A"> A. At a supermarket</label>
+        <label><input type="radio" name="l4-1" value="B"> B. At a cafe</label>
+        <label><input type="radio" name="l4-1" value="C"> C. At a bookstore</label>
+      </div></div>
+    <div class="mc-question"><p>17. What did the girl make in art class?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l4-2" value="A"> A. A painting</label>
+        <label><input type="radio" name="l4-2" value="B"> B. A sculpture</label>
+        <label><input type="radio" name="l4-2" value="C"> C. A drawing</label>
+      </div></div>
+    <div class="mc-question"><p>18. What is his favourite show about?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l4-3" value="A"> A. Sports</label>
+        <label><input type="radio" name="l4-3" value="B"> B. Animals</label>
+        <label><input type="radio" name="l4-3" value="C"> C. Cooking</label>
+      </div></div>
+    <div class="mc-question"><p>19. What did he like best about the book?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l4-4" value="A"> A. The pictures</label>
+        <label><input type="radio" name="l4-4" value="B"> B. The characters</label>
+        <label><input type="radio" name="l4-4" value="C"> C. The story</label>
+      </div></div>
+    <div class="mc-question"><p>20. Which project got first place?</p>
+      <div class="mc-options">
+        <label><input type="radio" name="l4-5" value="A"> A. Dinosaurs</label>
+        <label><input type="radio" name="l4-5" value="B"> B. Ocean Life</label>
+        <label><input type="radio" name="l4-5" value="C"> C. Space Exploration</label>
+      </div></div>
+  </div>
+
+  <!-- PART 5 -->
+  <div class="card">
+    <div class="part-title">Part 5 (5 questions)</div>
+    <div class="instruction">YOU WILL HEAR SARAH TALKING TO TOM ABOUT A SCHOOL PLAY. WHAT WILL EACH STUDENT DO? WRITE A LETTER (A-H).</div>
+    <div class="test-img-wrap"><img src="images/listen_part5.png" alt="Part 5"></div>
+    <div class="wordbank">
+      <span>A. play the piano</span><span>B. make costumes</span><span>C. sell tickets</span><span>D. arrange props</span>
+      <span>E. sing</span><span>F. paint the scenery</span><span>G. dance</span><span>H. act</span>
+    </div>
+    <p><i>Example: 0. Emma - <b>H (act)</b></i></p>
+    <div class="qrow"><label>21.</label> Laura - <input type="text" maxlength="1" style="max-width:60px" id="l5-1"></div>
+    <div class="qrow"><label>22.</label> Mike - <input type="text" maxlength="1" style="max-width:60px" id="l5-2"></div>
+    <div class="qrow"><label>23.</label> Sophie - <input type="text" maxlength="1" style="max-width:60px" id="l5-3"></div>
+    <div class="qrow"><label>24.</label> Jack - <input type="text" maxlength="1" style="max-width:60px" id="l5-4"></div>
+    <div class="qrow"><label>25.</label> Daniel - <input type="text" maxlength="1" style="max-width:60px" id="l5-5"></div>
+  </div>
+
+  <div class="section-title">📖 READING</div>
+
+  <!-- READING PART 1 -->
+  <div class="card">
+    <div class="part-title">Part 1 (10 questions)</div>
+    <div class="instruction">LOOK AND READ. CHOOSE THE CORRECT WORDS AND WRITE THEM ON THE LINES.</div>
+    <div class="wordbank">
+      <span>an apartment</span><span>an artist</span><span>an oven</span><span>a drum</span><span>knees</span>
+      <span>a restaurant</span><span>a snowball</span><span>a mountain</span><span>shoulders</span><span>a snowman</span>
+      <span>a festival</span><span>an x-ray</span><span>a photographer</span><span>a cave</span><span>a project</span>
+    </div>
+    <p><i>Example: People in the city often live in this kind of home. It is usually on one floor. <b>an apartment</b></i></p>
+    <div class="qrow"><label>1.</label> This person draws or paints as a profession or a hobby. <input type="text" id="r1-1"></div>
+    <div class="qrow"><label>2.</label> This is usually in the kitchen. People use this to cook or heat food. <input type="text" id="r1-2"></div>
+    <div class="qrow"><label>3.</label> This is a musical instrument. You play this by hitting it with a stick or your hand. <input type="text" id="r1-3"></div>
+    <div class="qrow"><label>4.</label> These are between your thighs and your lower legs. <input type="text" id="r1-4"></div>
+    <div class="qrow"><label>5.</label> You can have your meals in this place. A waiter will bring food to your table. <input type="text" id="r1-5"></div>
+    <div class="qrow"><label>6.</label> Doctors take this special image of their patient if they have problems with their bones. <input type="text" id="r1-6"></div>
+    <div class="qrow"><label>7.</label> This is a model of a person made of snow. Children love making this. <input type="text" id="r1-7"></div>
+    <div class="qrow"><label>8.</label> There are many performances held at this event. It happens every year to celebrate something. <input type="text" id="r1-8"></div>
+    <div class="qrow"><label>9.</label> Students often work on this at their school. <input type="text" id="r1-9"></div>
+    <div class="qrow"><label>10.</label> This is a large hole inside a hill or a mountain. Bats often live here. <input type="text" id="r1-10"></div>
+  </div>
+
+  <!-- READING PART 2 -->
+  <div class="card">
+    <div class="part-title">Part 2 (5 questions)</div>
+    <div class="instruction">READ THE CONVERSATION AND CHOOSE THE BEST ANSWER. WRITE A LETTER (A-H).</div>
+    <div class="wordbank">
+      <span>A. No, she's busy. But my parents and my brother George are here with me.</span>
+      <span>B. My parents like swimming in the lake.</span>
+      <span>C. Yes. This time we came to the field near the South River.</span>
+      <span>D. It's hot in the day but it's cooler at night.</span>
+      <span>E. That's right. I got here at midday.</span>
+      <span>F. I'm great! I'm having a lovely time with my family, thanks. (example)</span>
+      <span>G. We've got some tents that we slept inside of.</span>
+      <span>H. I've seen some ducks and swans swimming in the river.</span>
+    </div>
+    <p><i>Example - Richard: Hello, Harry. How are you? Harry: <b>F</b></i></p>
+    <div class="qrow"><label>1.</label> Richard: Are you camping in the countryside again? Harry: <input type="text" maxlength="1" style="max-width:60px" id="r2-1"></div>
+    <div class="qrow"><label>2.</label> Richard: Is your sister Lucy with you? Harry: <input type="text" maxlength="1" style="max-width:60px" id="r2-2"></div>
+    <div class="qrow"><label>3.</label> Richard: Are there any farm animals? Harry: <input type="text" maxlength="1" style="max-width:60px" id="r2-3"></div>
+    <div class="qrow"><label>4.</label> Richard: What's the weather like? Harry: <input type="text" maxlength="1" style="max-width:60px" id="r2-4"></div>
+    <div class="qrow"><label>5.</label> Richard: Where do you sleep at night? Harry: <input type="text" maxlength="1" style="max-width:60px" id="r2-5"></div>
+  </div>
+
+  <!-- READING PART 3 -->
+  <div class="card">
+    <div class="part-title">Part 3 (6 questions) - HOLLY'S AUNT'S HORSE</div>
+    <div class="instruction">READ THE STORY. CHOOSE A WORD FROM THE BOX. WRITE THE CORRECT WORD NEXT TO NUMBERS 1-5.</div>
+    <div class="wordbank">
+      <span>farm</span><span>brushed</span><span>pond</span><span>strawberry</span><span>gate</span>
+      <span>animals</span><span>chocolate</span><span>disappointed</span><span>proud</span><span>fight</span><span>competition</span>
+    </div>
+    <div class="reading-text">
+      Holly's aunt lives on a <b>farm</b> in the countryside. She raises many farm (1)
+      <input type="text" class="fill-blank" id="r3-1"> there. There are sheep, cows, and horses. Holly loves visiting her; she goes to her aunt's farm every weekend. Every year, there is a (2)
+      <input type="text" class="fill-blank" id="r3-2"> in her town to find the most beautiful horse and her aunt always tries to win.<br><br>
+      This year, she feels very happy because she thinks she has got the most beautiful horse that anyone has ever seen. She is very (3)
+      <input type="text" class="fill-blank" id="r3-3"> of her horse. Its fur is dark brown, just like the colour of (4)
+      <input type="text" class="fill-blank" id="r3-4">. The competition will be held next Monday, so Holly came to help her aunt give the horse a bath. In the afternoon, when its fur had dried, they (5)
+      <input type="text" class="fill-blank" id="r3-5"> its hair. After that, the horse looked even more beautiful. They gave the horse a lot of grass and water before they went to sleep. Holly and her aunt decided that, they are not going to lose the competition this year!
+    </div>
+    <div class="qrow"><label>6.</label> Now choose the best name for the story:
+      <select id="r3-6">
+        <option value="">--</option>
+        <option value="A">A. Holly's aunt's horse</option>
+        <option value="B">B. Holly's farm</option>
+        <option value="C">C. Holly loses a competition</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- READING PART 4 -->
+  <div class="card">
+    <div class="part-title">Part 4 (10 questions) - CYCLING</div>
+    <div class="instruction">READ THE TEXT. CHOOSE THE RIGHT WORDS AND WRITE THEM ON THE LINES.</div>
+    <table class="wordtable">
+      <tr><th>Ex</th><td>since</td><td>for</td><td>ago</td></tr>
+      <tr><th>1</th><td>ride</td><td>rode</td><td>riding</td></tr>
+      <tr><th>2</th><td>than</td><td>and</td><td>but</td></tr>
+      <tr><th>3</th><td>much</td><td>many</td><td>more</td></tr>
+      <tr><th>4</th><td>a</td><td>an</td><td>the</td></tr>
+      <tr><th>5</th><td>been</td><td>be</td><td>being</td></tr>
+      <tr><th>6</th><td>in</td><td>on</td><td>at</td></tr>
+      <tr><th>7</th><td>when</td><td>which</td><td>what</td></tr>
+      <tr><th>8</th><td>finish</td><td>finishing</td><td>finished</td></tr>
+      <tr><th>9</th><td>win</td><td>won</td><td>winning</td></tr>
+      <tr><th>10</th><td>great</td><td>greatest</td><td>greater</td></tr>
+    </table>
+    <div class="reading-text">
+      Did you know bicycles have been around <b>for</b> about 200 years? Children and adults (1)
+      <input type="text" class="fill-blank" id="r4-1"> bicycles for fun and for exercise. Some people use bicycles for transportation because cycling is less expensive (2)
+      <input type="text" class="fill-blank" id="r4-2"> traveling by car. It's also (3)
+      <input type="text" class="fill-blank" id="r4-3"> friendly to the environment. There are over one billion bicycles all around the world. And about 100 million bicycles are manufactured worldwide each year.<br><br>
+      Cycling is (4) <input type="text" class="fill-blank" id="r4-4"> sport that requires a bicycle. Cycling can (5)
+      <input type="text" class="fill-blank" id="r4-5"> an individual or a team sport. Cyclists compete (6)
+      <input type="text" class="fill-blank" id="r4-6"> road races which are set in different locations, including flat city roads or mountains. Bicycles used in road races usually have gears, (7)
+      <input type="text" class="fill-blank" id="r4-7"> are designed to make riding easier. In a race, cyclists aim to (8)
+      <input type="text" class="fill-blank" id="r4-8"> in the quickest time possible.<br><br>
+      British cyclist Chris Hoy has (9) <input type="text" class="fill-blank" id="r4-9"> six gold medals and one silver, making him the (10)
+      <input type="text" class="fill-blank" id="r4-10"> Olympic cyclist of all time.
+    </div>
+  </div>
+
+  <!-- READING PART 5 -->
+  <div class="card">
+    <div class="part-title">Part 5 (7 questions) - BETTY PREPARES FOR A CAMPING TRIP</div>
+    <div class="instruction">LOOK AT THE PICTURE AND READ THE STORY. WRITE SOME WORDS TO COMPLETE THE SENTENCES. YOU CAN USE 1, 2, 3 WORDS.</div>
+    <div class="reading-text">
+      Last weekend, Betty went camping with her friends in the mountains. Before she left, her mother helped her to prepare things and put them in her rucksack. "How many clothes do you want to bring, Betty?", her mother asked. "I will need two T-shirts, some socks and two pairs of shorts." Betty said. "Do I need to bring more clothes, Mum?"<br>
+      "How many days are you going for?", asked Betty's mother. "Two days," said Betty.<br>
+      "I think that's enough. If you bring more clothes, your rucksack will be too heavy to carry." Betty's mother told her.<br>
+      "OK then. I should remember to take a torch with me, then I can see when it's dark," said Betty.<br>
+      "You're right. Let's put a torch in your rucksack now." Betty's mother said. Betty ran downstairs to take a torch from the top drawer of the cupboard. She saw a camera there and she thought: "I should bring it with me too. I can take a lot of beautiful pictures on the trip". She brought the torch and the camera upstairs and put them in her rucksack.<br>
+      "Mum, can I bring some chocolate and biscuits too? I might be hungry." Betty asked.<br>
+      "OK, and would you like some lemonade?", her mother said. Betty went with her mother into the kitchen, took these things and put them into her rucksack. It was very heavy.<br>
+      "Yes, please. I think that's everything. I'm ready to go now," Betty said. She put the rucksack on her back and ran to the door.<br>
+      "Don't forget to put on your trainers, Betty!", her mother shouted. "Yes, I know", Betty laughed and got on the bus.
+    </div>
+    <p><i>Examples: Betty's camp was in the mountain. Betty's mother helped her to prepare before she went camping.</i></p>
+    <div class="qrow"><label>1.</label> Betty brought <input type="text" id="r5-1"> in her rucksack.</div>
+    <div class="qrow"><label>2.</label> Her mother told her not to bring more clothes because her rucksack will be too <input type="text" id="r5-2"> to carry.</div>
+    <div class="qrow"><label>3.</label> Betty's trip was <input type="text" id="r5-3"> long.</div>
+    <div class="qrow"><label>4.</label> Betty brought <input type="text" id="r5-4"> to be able to see in the dark.</div>
+    <div class="qrow"><label>5.</label> The torch and the camera were in <input type="text" id="r5-5">.</div>
+    <div class="qrow"><label>6.</label> Betty wanted to bring some <input type="text" id="r5-6"> and biscuits to eat if she got hungry.</div>
+    <div class="qrow"><label>7.</label> Before Betty got on the bus, her mother told her to put on her <input type="text" id="r5-7">.</div>
+  </div>
+
+  <!-- READING PART 6 -->
+  <div class="card">
+    <div class="part-title">Part 6 (5 questions) - A LETTER TO OLIVER</div>
+    <div class="instruction">READ THE DIARY AND WRITE THE MISSING WORDS. WRITE ONE WORD ON EACH LINE.</div>
+    <div class="reading-text">
+      Hi Oliver,<br><br>
+      How are you? Do you want to come and see my new house this weekend? Saturday's the best day. It's quite easy to get here (1)
+      <input type="text" class="fill-blank" id="r6-1"> train because my house is near the train station. You can also see our new garden. It's so cool. It's much bigger (2)
+      <input type="text" class="fill-blank" id="r6-2"> the garden in our old house. We also have a swing there. If the weather is OK, we can go to the hill near my house and (3)
+      <input type="text" class="fill-blank" id="r6-3"> a kite or play football there.<br><br>
+      There's also a swimming pool near my house. We can (4) <input type="text" class="fill-blank" id="r6-4"> swimming there if it's too hot. I can't wait to meet you and show you my new house. Please (5)
+      <input type="text" class="fill-blank" id="r6-5"> me know if you can come.<br><br>
+      See you!<br>Jack.
+    </div>
+  </div>
+
+  <div class="submit-bar">
+    <button class="btn" onclick="checkAll()">✅ Nộp bài</button>
+  </div>
+
+  <div id="scoreBox"></div>
+
+</div>
+
+<script>
+  document.getElementById("testDate").valueAsDate = new Date();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
